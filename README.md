@@ -8,7 +8,7 @@ Built with Next.js, React, and Material UI. The reader speaks the same RCP frame
 
 - Node.js 18 or newer
 - The reader plugged in by USB
-- RFID Reader Demo **closed** (it keeps the COM port to itself)
+- RFID Reader Demo **closed** (it keeps the USB device to itself)
 - Razorpay Key ID and Key Secret
 
 ## Run it
@@ -34,8 +34,8 @@ Open http://localhost:3000 . A tablet on the same Wi-Fi can use the network addr
 
 ## Use the box
 
-1. Open **Live inventory**. Choose the COM port (often a USB-Serial or CH340 device). Baud **115200**. Connect, then **Start inventory**.
-2. If the port opens and stays quiet, disconnect and try baud **9600**.
+1. Open **Live inventory**. The reader should appear as **RFID Reader USB** (HID `04D8:033F` or `04D8:003F`). Connect, then **Start inventory**. Baud does not apply to USB HID.
+2. If Windows is in CDC mode, it also appears as a COM port. Use baud **115200**, then **9600** if the port stays quiet.
 3. Open **Products**. The ten EPCs from your reader screenshot are already loaded with sample names and prices. Edit each one so the name and rupee price match the real product.
 4. Open **Checkout** and press **Arm the box** while every product is inside. The app spends two seconds learning which tags are present.
 5. Take a product out. After it has been missing for about 2.5 seconds, its price and a Razorpay QR appear. The customer scans the QR. The screen changes to **Paid** when Razorpay confirms it.
@@ -84,7 +84,8 @@ The Razorpay secret stays on this computer. The browser only receives the paymen
 ```
 server.js            Next.js plus the WebSocket at /ws
 lib/rcp.js           Frame parser and reader commands
-lib/hub.js           Serial port, box logic, cart, payment polling
+lib/hub.js           USB HID or COM port, box logic, cart, payment polling
+lib/hidReader.js     USB HID 04D8:033F and 04D8:003F, same framing as RFID Demo
 lib/db.js            data/store.json
 lib/razorpay.js      Payment links
 lib/api.js           REST routes

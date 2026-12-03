@@ -5,7 +5,8 @@
     "dev": "node server.js",
     "build": "next build",
     "start": "node scripts/start-prod.js",
-    "test:rcp": "node scripts/test-rcp.js"
+    "test:rcp": "node scripts/test-rcp.js",
+    "test:hid": "node scripts/test-hid.js"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -15,6 +16,7 @@
     "@mui/material": "^6.4.1",
     "@mui/material-nextjs": "^6.4.1",
     "next": "^15.1.6",
+    "node-hid": "^3.4.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

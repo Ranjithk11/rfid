@@ -93,17 +93,17 @@ export default function InventoryView({ state, onError, onAssign }) {
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.4fr 0.6fr auto auto" }, gap: 1.5, alignItems: "center" }}>
           <TextField
             select
-            label="COM port"
+            label="Reader"
             value={path}
             onChange={(event) => setPath(event.target.value)}
             disabled={connected}
             helperText={
               ports.length
-                ? "Close RFID Reader Demo before connecting."
-                : "No COM port on the computer running this app. Plug the reader into that computer. A phone or another PC only viewing this page cannot see the reader."
+                ? "Close RFID Reader Demo before connecting. USB HID does not use the baud rate."
+                : "No reader on the computer running this app. Plug it into that computer, close RFID Reader Demo, then refresh."
             }
           >
-            {ports.length === 0 ? <MenuItem value="">No ports</MenuItem> : null}
+            {ports.length === 0 ? <MenuItem value="">No reader found</MenuItem> : null}
             {ports.map((port) => (
               <MenuItem key={port.path} value={port.path}>
                 {port.friendlyName || port.path}
@@ -111,7 +111,14 @@ export default function InventoryView({ state, onError, onAssign }) {
               </MenuItem>
             ))}
           </TextField>
-          <TextField select label="Baud" value={baudRate} onChange={(event) => setBaudRate(Number(event.target.value))} disabled={connected}>
+          <TextField
+            select
+            label="Baud"
+            value={baudRate}
+            onChange={(event) => setBaudRate(Number(event.target.value))}
+            disabled={connected || /hid#|vid_04d8/i.test(path)}
+            helperText={/hid#|vid_04d8/i.test(path) ? "USB HID ignores baud." : "COM only. Try 115200, then 9600."}
+          >
             {BAUD_RATES.map((rate) => (
               <MenuItem key={rate} value={rate}>
                 {rate}
