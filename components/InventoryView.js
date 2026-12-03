@@ -97,7 +97,11 @@ export default function InventoryView({ state, onError, onAssign }) {
             value={path}
             onChange={(event) => setPath(event.target.value)}
             disabled={connected}
-            helperText={ports.length ? "Close RFID Reader Demo before connecting." : "No COM port found. Plug the reader in, then refresh."}
+            helperText={
+              ports.length
+                ? "Close RFID Reader Demo before connecting."
+                : "No COM port on the computer running this app. Plug the reader into that computer. A phone or another PC only viewing this page cannot see the reader."
+            }
           >
             {ports.length === 0 ? <MenuItem value="">No ports</MenuItem> : null}
             {ports.map((port) => (
