@@ -1,0 +1,7 @@
+node_modules
+.next
+data/store.json
+data/store.json.tmp
+.env
+.env.local
+*.log

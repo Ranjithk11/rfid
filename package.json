@@ -1,0 +1,24 @@
+{
+  "name": "beauty-box-mini",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "build": "next build",
+    "start": "node scripts/start-prod.js",
+    "test:rcp": "node scripts/test-rcp.js"
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/icons-material": "^6.4.1",
+    "@mui/material": "^6.4.1",
+    "@mui/material-nextjs": "^6.4.1",
+    "next": "^15.1.6",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "serialport": "^12.0.0",
+    "ws": "^8.18.0"
+  }
+}
